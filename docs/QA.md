@@ -38,7 +38,7 @@ Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.githu
 - Em todos os projetos, o Lighthouse sinaliza o link da marca (aria-label "Nome - Início" sem conter o texto visível) em "label-content-name-mismatch". Sem impacto na nota; ajuste recomendado: incluir o texto visível no início do aria-label.
 - Oportunidades de desempenho informativas, comuns ao lote: tempo de cache dos arquivos (definido pelo GitHub Pages), JavaScript não usado/legado, CSS bloqueando renderização e descoberta da imagem principal (LCP).
 - Acessibilidade (mobile): ordem inválida de títulos (um h3 sem h2 anterior).
-- Na primeira execução (desktop) o desempenho foi 70 com TBT de 840 ms, acompanhado do aviso de CPU lenta do Lighthouse; a repetição, sem aviso, resultou em 100. Valem os números da repetição. A primeira execução reflete a máquina de teste, não o site.
+- Na primeira execução (desktop) o desempenho foi 70 com TBT de 840 ms, sem aviso do Lighthouse; a repetição resultou em 100. Valem os números da repetição. A primeira execução reflete a máquina de teste, não o site.
 - Acessibilidade (desktop): ordem inválida de títulos (um h3 sem h2 anterior).
 
 Lighthouse é auditoria automatizada: não substitui revisão manual de acessibilidade (teclado, leitor de tela), conformidade WCAG completa nem revisão visual.
