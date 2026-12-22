@@ -7,13 +7,14 @@ import Nav from "../components/Nav";
 import { Brand, Channels, DemoNotice, Location } from "../components/Common";
 import { ContactButton } from "../components/Contact";
 
+// --serif: fonte de títulos; --sans: fonte de texto (identidade tipográfica própria do site)
 const sans = localFont({
-  src: "./fonts/dm-sans-latin-wght-normal.woff2",
+  src: "./fonts/archivo-latin-wght-normal.woff2",
   variable: "--sans",
   display: "swap",
 });
 const serif = localFont({
-  src: "./fonts/cormorant-garamond-latin-wght-normal.woff2",
+  src: "./fonts/archivo-latin-wght-normal.woff2",
   variable: "--serif",
   display: "swap",
 });

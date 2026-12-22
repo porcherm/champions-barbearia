@@ -43,6 +43,23 @@ Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.githu
 
 Lighthouse é auditoria automatizada: não substitui revisão manual de acessibilidade (teclado, leitor de tela), conformidade WCAG completa nem revisão visual.
 
+## Redesign visual — versão 1.2.0 — 22/12/2026
+
+Verificação do build estático com o prefixo do GitHub Pages, servido localmente (o site publicado só reflete estes resultados após o deploy).
+
+- npm run lint, npm run typecheck e npm run build: aprovados.
+- npm test (Playwright): aprovado, incluindo ausência de rolagem horizontal em 320, 375, 768, 1024 e 1440 px, menu mobile, busca, filtros, detalhes, FAQ e contato com confirmação.
+- Lighthouse local (Lighthouse CLI, Chromium headless):
+
+| Perfil | Desempenho | Acessibilidade | Boas práticas | SEO |
+| --- | --- | --- | --- | --- |
+| Mobile | 78 | 100 | 96 | 63 |
+| Desktop | 100 | 100 | 96 | 63 |
+
+- SEO abaixo de 100 é esperado: a demonstração mantém noindex e robots bloqueado até autorização. Notas de desempenho variam conforme a carga da máquina de teste.
+- Contraste: nenhuma falha de color-contrast no Lighthouse (mínimo 4,5:1). Ajustes feitos durante o redesign em gabi-hair e manias-de-bicho para atingir o mínimo.
+- Alterações desta versão: tema visual próprio, novas fontes locais (SIL OFL) e animação do menu mobile (abre com mola, links em cascata, link atual em pílula; respeita prefers-reduced-motion).
+
 ## Limitações
 
 - Auditoria WCAG manual, testes de teclado e leitor de tela e revisão visual de screenshots não foram executados. As notas do Lighthouse acima são automáticas e variam entre execuções.
