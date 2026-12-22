@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — 22/12/2026
+
+- Alvos de toque com no mínimo 44 px (links de texto, menu mobile, links e botões do rodapé, perguntas do FAQ).
+- Legendas das fotos com 13 px (antes abaixo de 12 px).
+
 ## 1.2.1 — 22/12/2026
 
 - Polimento tipográfico: rótulos pequenos (etiquetas, eyebrows, botões, menu e perguntas) deixam de usar maiúsculas com espaçamento largo e passam a caixa normal, com no mínimo 13 px.

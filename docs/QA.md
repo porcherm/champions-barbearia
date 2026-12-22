@@ -68,6 +68,10 @@ Após o deploy da versão 1.2.0, `npm test` foi executado contra o site publicad
 
 Verificação local do build (prefixo do GitHub Pages): lint, typecheck, build e npm test aprovados. Lighthouse local (Desempenho / Acessibilidade / Boas práticas / SEO): mobile 84 / 100 / 96 / 63; desktop 100 / 100 / 96 / 63. Esta versão ainda não foi testada no site publicado.
 
+### Toque e legibilidade 1.2.2 — 22/12/2026
+
+Auditoria em 390 px: nenhum alvo interativo visível abaixo de 44 px e nenhum texto abaixo de 12 px. Verificação local do build (prefixo do GitHub Pages): lint, typecheck, build e npm test aprovados. Lighthouse local (Desempenho / Acessibilidade / Boas práticas / SEO): mobile 85 / 100 / 96 / 63; desktop 100 / 100 / 96 / 63. Esta versão ainda não foi testada no site publicado.
+
 ## Limitações
 
 - Auditoria WCAG manual, testes de teclado e leitor de tela e revisão visual de screenshots não foram executados. As notas do Lighthouse acima são automáticas e variam entre execuções.

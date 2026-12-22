@@ -892,6 +892,31 @@ footer .btn.btn-secondary:hover {
   }
 }
 
+/* Alvos de toque de pelo menos 44px e legendas legíveis (ui-ux-pro-max: touch-target-size, readable-font-size) */
+.text-link,
+button.bare,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+summary {
+  padding-block: 0.85rem;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+.photo figcaption,
+figcaption {
+  font-size: 0.8125rem;
+}
+
 /* Champions — arena: marinho, dourado e placar.
    Assinatura: faixa-placar dourada, recortes de canto e etapas numeradas. */
 :root {
