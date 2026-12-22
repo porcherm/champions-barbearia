@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.1.0 — 21/12/2026
+
+- Adicionados repositório Git próprio, workflow de GitHub Pages e exportação estática condicionada a GITHUB_PAGES=true.
+- robots e sitemap marcados como estáticos; caminho da imagem principal respeita NEXT_PUBLIC_BASE_PATH.
+- Demonstração permanece ativa (noindex).
+
+## 1.0.0 — 21/12/2026
+
+- Criada proposta comercial demonstrativa independente.
+- Arquitetura Next.js, TypeScript estrito, dados centralizados e componentes reutilizáveis.
+- Home personalizada, catálogo/serviços, detalhes, contato e página institucional.
+- Contato externo condicionado à confirmação em demonstração; SEO bloqueado.
+- Imagens ilustrativas geradas para este projeto; nenhum ativo oficial reproduzido.
+- Documentação de arquitetura, negócio, manutenção, implantação e aprovações.
