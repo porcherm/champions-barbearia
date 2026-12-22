@@ -52,7 +52,7 @@ Os contatos externos exigem confirmação no modo demonstrativo. Nenhuma mensage
 
 ## Publicação no GitHub Pages
 
-O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) executa lint, typecheck e build com exportação estática a cada push na branch main e publica em https://<usuario>.github.io/champions-barbearia/.
+O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) executa lint, typecheck e build com exportação estática a cada push na branch main e publica em https://porcherm.github.io/champions-barbearia/.
 
 - Em Settings → Pages do repositório, selecione **Source: GitHub Actions** (a ativação pelo CLI já faz isso).
 - A exportação estática só é ativada quando GITHUB_PAGES=true; o desenvolvimento local (npm run dev) e o build padrão não mudam.

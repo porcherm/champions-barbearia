@@ -19,4 +19,4 @@ Noindex não é controle de acesso. Para demonstrações remotas privadas, apliq
 
 ## GitHub Pages (demonstração)
 
-O workflow .github/workflows/pages.yml publica a exportação estática (GITHUB_PAGES=true, NEXT_PUBLIC_BASE_PATH=/<nome-do-repositório>) em https://<usuario>.github.io/<nome-do-repositório>/. A publicação mantém o modo demonstração (noindex). Para a versão oficial, siga a seção de publicação aprovada acima e defina um domínio autorizado.
+O workflow .github/workflows/pages.yml publica a exportação estática (GITHUB_PAGES=true, NEXT_PUBLIC_BASE_PATH=/<nome-do-repositório>) em https://porcherm.github.io/<nome-do-repositório>/. A publicação mantém o modo demonstração (noindex). Para a versão oficial, siga a seção de publicação aprovada acima e defina um domínio autorizado.
