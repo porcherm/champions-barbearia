@@ -1217,3 +1217,10 @@ footer .btn.btn-secondary:hover {
   .manias h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
   .manias h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
 }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.champions .eyebrow, .champions .tag, .champions .offer-card .tag, .champions .btn, .champions nav a, .champions summary, .champions .offer-actions, .champions .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.champions .tag, .champions .offer-card .tag, .champions .eyebrow { font-size: 0.8125rem; }

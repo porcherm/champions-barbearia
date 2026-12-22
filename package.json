@@ -1,6 +1,6 @@
 {
   "name": "champions-barbearia",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Demonstração comercial não oficial — Barbearia Champions",
   "scripts": {
     "test": "node tests.mjs",
