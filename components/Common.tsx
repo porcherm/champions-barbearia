@@ -8,7 +8,7 @@ import { OfferCard } from "./Offers";
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label={business.name + " - Início"}>
+    <Link href="/" className="brand">
       <span className="brand-mark" aria-hidden="true">
         {business.mark}
       </span>
@@ -126,7 +126,7 @@ export function Features({
   return (
     <section className={"features " + className}>
       <div className="wrap feature-inner">
-        {title && <h2>{title}</h2>}
+        {title ? <h2>{title}</h2> : <h2 className="sr-only">Destaques</h2>}
         <div className="feature-grid">
           {business.features.map(([name, text]) => (
             <div key={name}>
