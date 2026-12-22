@@ -15,7 +15,7 @@ Data: 21/12/2026. Dependências da Fiore Bella instaladas por npm ci; a mesma re
 | Alvos externos auditados (sem iniciar contato) | 2 |
 | Rotas HTTP 200 no servidor de produção | 10 |
 | Playwright / responsividade (site publicado no GitHub Pages) | Aprovado: 7 páginas, 7 links internos, 5 larguras, menu, filtros, contato cancelado e FAQ |
-| Lighthouse | Não executado |
+| Lighthouse (site publicado, mobile e desktop) | Executado: veja a seção abaixo |
 
 Os testes de dados validam consistência das configurações comerciais, slugs exclusivos, categorias, preço não confirmado, formato de telefone e modo demonstrativo. Não confirmam que os dados comerciais continuam vigentes. A inspeção do HTML compilado verificou H1 único, idioma pt-BR, existência das páginas destino dos links internos, alt em imagens, caminhos dos ativos, ausência de links externos diretos no modo demonstração, noindex/nofollow, robots com bloqueio geral e sitemap sem entradas. Esses checks não substituem inspeção visual, testes de teclado e navegador, auditoria WCAG ou verificação de performance.
 
@@ -25,9 +25,27 @@ A suíte tests.mjs foi executada em Chromium (Playwright) contra https://porcher
 
 Execução: BASE_URL=https://porcherm.github.io BASE_PATH=/champions-barbearia npm test (com o tests.mjs do próprio repositório). BASE_PATH informa o subcaminho em que o Pages hospeda o site; sem a variável, o teste continua usando a raiz (localhost:3000), o que foi reconferido no agropet-ritter com build e npm start locais.
 
+## Lighthouse no GitHub Pages — 21/12/2026
+
+Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.github.io/champions-barbearia/ (uma execução por perfil; mobile com a simulação padrão e desktop com --preset=desktop). Medidas em máquina local Windows, sem controle de carga: as notas de desempenho variam entre execuções.
+
+| Perfil | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---|---|---|
+| Mobile | 99 | 98 | 100 | 63 | 1.5 s | 0 | 110 ms |
+| Desktop | 100 | 98 | 100 | 63 | 0.5 s | 0 | 0 ms |
+
+- **SEO 63: esperado.** A única auditoria de SEO reprovada é "Page is blocked from indexing" (is-crawlable), consequência intencional do modo demonstração (noindex/nofollow e robots com bloqueio geral). Com a versão oficial, NEXT_PUBLIC_DEMO=false e domínio HTTPS autorizado, essa auditoria deve deixar de reprovar; isso não foi testado.
+- Em todos os projetos, o Lighthouse sinaliza o link da marca (aria-label "Nome - Início" sem conter o texto visível) em "label-content-name-mismatch". Sem impacto na nota; ajuste recomendado: incluir o texto visível no início do aria-label.
+- Oportunidades de desempenho informativas, comuns ao lote: tempo de cache dos arquivos (definido pelo GitHub Pages), JavaScript não usado/legado, CSS bloqueando renderização e descoberta da imagem principal (LCP).
+- Acessibilidade (mobile): ordem inválida de títulos (um h3 sem h2 anterior).
+- Na primeira execução (desktop) o desempenho foi 70 com TBT de 840 ms, acompanhado do aviso de CPU lenta do Lighthouse; a repetição, sem aviso, resultou em 100. Valem os números da repetição. A primeira execução reflete a máquina de teste, não o site.
+- Acessibilidade (desktop): ordem inválida de títulos (um h3 sem h2 anterior).
+
+Lighthouse é auditoria automatizada: não substitui revisão manual de acessibilidade (teclado, leitor de tela), conformidade WCAG completa nem revisão visual.
+
 ## Limitações
 
-- Lighthouse, auditoria WCAG, testes de teclado e revisão visual de screenshots não foram executados; nenhuma nota é reivindicada.
+- Auditoria WCAG manual, testes de teclado e leitor de tela e revisão visual de screenshots não foram executados. As notas do Lighthouse acima são automáticas e variam entre execuções.
 - npm run lint, typecheck e build seguem os resultados da tabela acima; o build de exportação estática (GITHUB_PAGES=true) também foi concluído pelo workflow de Pages.
 - Alvos externos (WhatsApp/telefone) foram auditados sem iniciar contato.
 
