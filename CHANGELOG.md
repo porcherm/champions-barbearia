@@ -5,6 +5,7 @@
 - Adicionados repositório Git próprio, workflow de GitHub Pages e exportação estática condicionada a GITHUB_PAGES=true.
 - robots e sitemap marcados como estáticos; caminho da imagem principal respeita NEXT_PUBLIC_BASE_PATH.
 - Demonstração permanece ativa (noindex).
+- tests.mjs aceita BASE_PATH (subcaminho) para testar o site publicado no GitHub Pages.
 
 ## 1.0.0 — 21/12/2026
 

@@ -23,7 +23,7 @@ Os testes de dados validam consistência das configurações comerciais, slugs e
 
 A suíte tests.mjs foi executada em Chromium (Playwright) contra https://porcherm.github.io/champions-barbearia/, versão publicada pelo workflow de Pages. Resultado: **aprovado** — 7 páginas, 7 links internos válidos, ausência de overflow horizontal em 320, 375, 768, 1024 e 1440 px, menu mobile, pesquisa, filtro, estado vazio, detalhes, FAQ, noindex/nofollow, robots com bloqueio geral, sitemap sem entradas e nenhum erro de JavaScript. A confirmação de contato foi cancelada; nenhuma mensagem foi enviada nem ligação iniciada.
 
-Adaptação: como o site publicado fica em /champions-barbearia/ com barra final, a execução usou uma cópia temporária de tests.mjs que apenas acrescenta esse prefixo aos caminhos e às URLs esperadas; as asserções são as mesmas. O tests.mjs do repositório continua assumindo o site na raiz (npm start em localhost:3000).
+Execução: BASE_URL=https://porcherm.github.io BASE_PATH=/champions-barbearia npm test (com o tests.mjs do próprio repositório). BASE_PATH informa o subcaminho em que o Pages hospeda o site; sem a variável, o teste continua usando a raiz (localhost:3000), o que foi reconferido no agropet-ritter com build e npm start locais.
 
 ## Limitações
 
@@ -33,5 +33,5 @@ Adaptação: como o site publicado fica em /champions-barbearia/ com barra final
 
 ### Como repetir no Windows
 
-1. npm ci e npm run build; em outro terminal, npm start.
-2. npx playwright install chromium e npm test (contra localhost:3000).
+1. Localmente: npm ci e npm run build; em outro terminal, npm start; depois npx playwright install chromium e npm test (BASE_URL padrão http://localhost:3000).
+2. Contra o GitHub Pages (PowerShell): $env:BASE_URL="https://porcherm.github.io"; $env:BASE_PATH="/champions-barbearia"; npm test

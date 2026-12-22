@@ -22,6 +22,10 @@ Em outro terminal, com o servidor ativo:
     npx playwright install chromium
     npm test
 
+Variáveis opcionais do teste: BASE_URL (padrão http://localhost:3000), BASE_PATH (subcaminho, necessário para o GitHub Pages, ex.: /champions-barbearia) e CHROME_PATH (executável do Chromium). Para testar o site publicado:
+
+    $env:BASE_URL="https://porcherm.github.io"; $env:BASE_PATH="/champions-barbearia"; npm test
+
 ## Estrutura
 
 - app/: rotas Next.js App Router, estilos e metadados.

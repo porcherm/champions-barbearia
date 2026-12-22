@@ -4,6 +4,13 @@ import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const baseURL = process.env.BASE_URL || "http://localhost:3000";
+// Prefixo opcional para sites hospedados em subcaminho (ex.: GitHub Pages): BASE_PATH=/nome-do-repositorio
+const basePath = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+const withBase = path => {
+  if (!basePath || path === basePath || path.startsWith(basePath + "/")) return path;
+  const full = basePath + (path.startsWith("/") ? path : "/" + path);
+  return /\.[a-z0-9]+$/i.test(full) || full.endsWith("/") ? full : full + "/";
+};
 const route = existsSync("app/catalogo") ? "/catalogo" : "/servicos";
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined),
@@ -16,7 +23,7 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const go = async path => {
-    const response = await page.goto(path);
+    const response = await page.goto(withBase(path));
     assert.equal(response?.status(), 200, path);
     await page.evaluate(() => document.fonts.ready);
   };
@@ -49,9 +56,9 @@ try {
     }
     console.log("PAGE OK", path);
   }
-  for (const target of targets) assert.equal((await page.request.get(target)).status(), 200, target);
-  assert.match(await (await page.request.get("/robots.txt")).text(), /Disallow: \//);
-  assert(!(await (await page.request.get("/sitemap.xml")).text()).includes("<loc>"));
+  for (const target of targets) assert.equal((await page.request.get(withBase(target))).status(), 200, target);
+  assert.match(await (await page.request.get(withBase("/robots.txt"))).text(), /Disallow: \//);
+  assert(!(await (await page.request.get(withBase("/sitemap.xml"))).text()).includes("<loc>"));
   await page.setViewportSize({ width: 375, height: 800 });
   await go("/");
   await page.locator(".toggle").click();
@@ -59,8 +66,8 @@ try {
   await page.keyboard.press("Escape");
   assert(!(await page.locator("#nav").isVisible()));
   await page.locator(".toggle").click();
-  await page.locator('#nav a[href="' + route + '"]').click();
-  await page.waitForURL("**" + route);
+  await page.locator('#nav a[href="' + withBase(route) + '"]').click();
+  await page.waitForURL("**" + withBase(route));
   await page.locator('input[type="search"]').fill("zzznothing");
   await page.getByText("Nenhuma opção encontrada").waitFor();
   await page.getByRole("button", { name: "Mostrar todas" }).click();
@@ -72,7 +79,7 @@ try {
   await page.getByRole("button", { name: "Limpar filtros" }).click();
   await page.waitForFunction(n => document.querySelectorAll("article").length === n, count);
   await page.locator("article a.text-link").first().click();
-  await page.waitForURL("**" + detailPaths[0]);
+  await page.waitForURL("**" + withBase(detailPaths[0]));
   const cta = page.locator(".detail button[data-href]");
   const href = await cta.getAttribute("data-href");
   assert(href.startsWith("tel:+55") || href.startsWith("https://wa.me/55"));
