@@ -14,14 +14,16 @@ Data: 21/12/2026. Dependências da Fiore Bella instaladas por npm ci; a mesma re
 | Destinos internos válidos | 7 |
 | Alvos externos auditados (sem iniciar contato) | 2 |
 | Rotas HTTP 200 no servidor de produção | 10 |
-| Playwright / responsividade (site publicado no GitHub Pages) | Aprovado: 7 páginas, 7 links internos, 5 larguras, menu, filtros, contato cancelado e FAQ |
+| Playwright / responsividade (site publicado no GitHub Pages) | Aprovado (1.1.0 e 1.1.1): 7 páginas, 7 links internos, 5 larguras, menu, filtros, contato cancelado e FAQ |
 | Lighthouse (site publicado, mobile e desktop) | Executado: veja a seção abaixo |
 
 Os testes de dados validam consistência das configurações comerciais, slugs exclusivos, categorias, preço não confirmado, formato de telefone e modo demonstrativo. Não confirmam que os dados comerciais continuam vigentes. A inspeção do HTML compilado verificou H1 único, idioma pt-BR, existência das páginas destino dos links internos, alt em imagens, caminhos dos ativos, ausência de links externos diretos no modo demonstração, noindex/nofollow, robots com bloqueio geral e sitemap sem entradas. Esses checks não substituem inspeção visual, testes de teclado e navegador, auditoria WCAG ou verificação de performance.
 
-## Playwright no GitHub Pages — 21/12/2026
+## Playwright no GitHub Pages — 21/12/2026 (versões 1.1.0 e 1.1.1)
 
 A suíte tests.mjs foi executada em Chromium (Playwright) contra https://porcherm.github.io/champions-barbearia/, versão publicada pelo workflow de Pages. Resultado: **aprovado** — 7 páginas, 7 links internos válidos, ausência de overflow horizontal em 320, 375, 768, 1024 e 1440 px, menu mobile, pesquisa, filtro, estado vazio, detalhes, FAQ, noindex/nofollow, robots com bloqueio geral, sitemap sem entradas e nenhum erro de JavaScript. A confirmação de contato foi cancelada; nenhuma mensagem foi enviada nem ligação iniciada.
+
+**Reexecução na versão 1.1.1** (após as correções de acessibilidade, com o site já republicado): npm test contra https://porcherm.github.io/champions-barbearia/ novamente **aprovado**, com o mesmo resultado — 7 páginas, 7 links internos, cinco larguras sem overflow horizontal, menu, filtros, contato cancelado, FAQ, noindex/nofollow e nenhum erro de JavaScript. O tests.mjs usado é o do próprio repositório, sem adaptações.
 
 Execução: BASE_URL=https://porcherm.github.io BASE_PATH=/champions-barbearia npm test (com o tests.mjs do próprio repositório). BASE_PATH informa o subcaminho em que o Pages hospeda o site; sem a variável, o teste continua usando a raiz (localhost:3000), o que foi reconferido no agropet-ritter com build e npm start locais.
 
