@@ -22,11 +22,30 @@ export default function Home() {
     <>
       <section className="hero champions-hero">
         <div className="wrap hero-inner">
-          <HeroCopy eyebrow="Barbearia Champions" />
+          <HeroCopy eyebrow="Barbearia Champions · Jogo de estilo" />
           <Photo />
         </div>
       </section>
       <Features className="champions-strip" />
+      <section className="champions-scoreboard" aria-label="Identidade da Champions">
+        <div className="wrap champions-scoreboard-grid">
+          <div className="champions-score">
+            <span>01</span>
+            <strong>Escolha</strong>
+            <p>o visual que você quer levar para a cadeira.</p>
+          </div>
+          <div className="champions-score">
+            <span>02</span>
+            <strong>Combine</strong>
+            <p>corte, barba e acabamento com a equipe.</p>
+          </div>
+          <div className="champions-score champions-score--accent">
+            <span>03</span>
+            <strong>Entre em campo</strong>
+            <p>com um estilo que tenha a sua cara.</p>
+          </div>
+        </div>
+      </section>
       <section className="wrap section champions-match">
         <div className="split-story">
           <div>

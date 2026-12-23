@@ -10,10 +10,10 @@ export const business = {
   brand: "Champions",
   label: "Barbearia",
   theme: "champions",
-  headline: "Entre no ritmo do seu corte.",
+  headline: "Seu estilo entra em campo.",
   subtitle:
-    "Barbearia na Vila Imbuí. Conheça as opções de cabelo e consulte a disponibilidade com a equipe.",
-  cta: "Consultar telefone (a confirmar)",
+    "Cortes, barba e atendimento infantil na Vila Imbuí. Escolha sua referência e consulte a disponibilidade com a equipe.",
+  cta: "Montar meu próximo corte",
   listing: "Serviços",
   route: "servicos",
   phone: "(51) 2312-8202 (a confirmar)",
