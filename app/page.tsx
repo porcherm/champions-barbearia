@@ -27,6 +27,23 @@ export default function Home() {
         </div>
       </section>
       <Features className="champions-strip" />
+      <section className="wrap section champions-match">
+        <div className="split-story">
+          <div>
+            <p className="eyebrow">Escolha sua jogada</p>
+            <h2>Seu próximo corte começa pelo seu estilo.</h2>
+            <p>
+              Consulte corte masculino, corte infantil ou barba e combine com
+              a equipe o acabamento que faz sentido para você.
+            </p>
+          </div>
+          <div className="info-stack">
+            <div><h3>Estilo</h3><p>Apresente a referência que você tem em mente.</p></div>
+            <div><h3>Acabamento</h3><p>Converse sobre cabelo, barba e detalhes do corte.</p></div>
+            <div><h3>Próxima rodada</h3><p>Confirme horário e valores diretamente com a barbearia.</p></div>
+          </div>
+        </div>
+      </section>
       <section className="wrap section">
         <Heading
           title="Escolha o seu próximo atendimento"
