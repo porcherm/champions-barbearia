@@ -1251,7 +1251,9 @@ figcaption {
     font-size: clamp(3rem, 15vw, 4.4rem);
   }
   .champions-hero .hero-inner {
+    grid-template-columns: 1fr;
     min-height: 0;
+    gap: 2rem;
   }
   .champions-hero .hero-inner::after {
     top: auto;
