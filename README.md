@@ -1,6 +1,6 @@
 # Barbearia Champions
 
-Demonstração comercial não oficial de um website para Barbearia Champions, em Cachoeirinha/RS. A solução apresenta **barbearia**, organiza as opções de atendimento e orienta o visitante a consultar o estabelecimento. O projeto não recebe reservas, não cobra pagamentos e não coleta dados pessoais.
+Demonstração comercial não oficial de um website para Barbearia Champions, em Cachoeirinha/RS. A solução apresenta **barbearia**, organiza as opções de atendimento e orienta o visitante a consultar o estabelecimento. O projeto não recebe reservas nem pagamentos. Na demonstração, o formulário é simulado e nenhum dado pessoal é coletado.
 
 ## Como executar
 
@@ -28,25 +28,37 @@ Variáveis opcionais do teste: BASE_URL (padrão http://localhost:3000), BASE_PA
 
 ## Estrutura
 
-- app/: rotas Next.js App Router, estilos e metadados.
-- components/: componentes de interface, navegação e contato.
-- config/business.ts: dados comerciais, textos e regras de demonstração.
-- data/offers.ts: dados tipados do catálogo/serviços.
-- lib/: geração de metadados e links de contato.
-- public/images/: imagem WebP gerada, explicitamente ilustrativa.
+- app/: rotas Next.js, metadados e estilos (app/styles: tokens, base, componentes e seções).
+- components/ui/: componentes base (botão, card, seção, campo e placeholder).
+- components/: seções da página, menu, formulário, galeria, mapa e aviso de cookies.
+- config/business.ts: dados comerciais e textos. config/integrations.ts: formulário e analytics. config/navigation.ts: menu.
+- data/: serviços, galeria e depoimentos.
+- lib/: contato, validação, consentimento, analytics, SEO e Schema.org.
+- public/images/: hero em AVIF/WebP, imagem de compartilhamento e artes provisórias da galeria. O original do hero fica em assets/.
 - docs/: arquitetura, regras comerciais, manutenção, implantação, pendências e verificação.
+
+## O que trocar quando os dados chegarem
+
+| Dado | Onde |
+|---|---|
+| WhatsApp e telefone | config/business.ts: number, phone, whatsapp e phoneConfirmed |
+| Horário e Instagram | config/business.ts: hours e instagram |
+| Diferenciais e respostas do FAQ | config/business.ts: strengths e faqs |
+| Fotos | public/images/galeria (WebP ou AVIF) e data/gallery.ts, sem placeholder |
+| Depoimentos autorizados | data/testimonials.ts |
+| Domínio, formulário e analytics | variáveis de .env.example |
+
+Os placeholders só aparecem na demonstração. Na versão oficial, galeria e depoimentos vazios somem da página e do menu.
 
 ## Identidade visual
 
-Conceito: arena: azul-marinho e dourado. Assinatura: placar, foto em paralelogramo e etapas numeradas. Fontes: Archivo (locais, licença SIL OFL em app/fonts). O tema fica na parte final de app/globals.css (a partir da linha 773); as linhas anteriores são a base estrutural comum e não devem mudar sem necessidade. Imagens continuam ilustrativas.
+Conceito arena: marinho #0B2239, creme #F4F1E8 e dourado #F2B632, usado principalmente nos CTAs. O dourado não serve para texto sobre creme (contraste de 1,6:1). Fonte Archivo local, licença SIL OFL em app/fonts. Os valores ficam em app/styles/tokens.css.
 
-## Escopo e manutenção
+## Escopo
 
-Rotas: /, /servicos, /servicos/[slug], /sobre, /contato. Existem pesquisa sem acentos, filtros por categoria, estado vazio, páginas de detalhe, FAQ, menu responsivo e encaminhamento de contato mediante confirmação.
+Rotas: /, /servicos, /servicos/[slug], /sobre, /contato e /privacidade. O menu leva às seções da página inicial.
 
-A paleta, a marca tipográfica e a fotografia são conceitos de demonstração, não identidade oficial. O preço e a disponibilidade de cada opção permanecem sob consulta.
-
-Os contatos externos exigem confirmação no modo demonstrativo. Nenhuma mensagem é enviada automaticamente. Não há publicação pública. Consulte [Deployment](docs/DEPLOYMENT.md) para ativar uma versão aprovada.
+A paleta, a marca tipográfica e a fotografia são conceitos de demonstração, não identidade oficial. Na demonstração, os contatos externos pedem confirmação e nenhuma mensagem é enviada. Consulte [Hospedagem](docs/DEPLOYMENT.md) para ativar uma versão aprovada.
 
 ## Documentação
 

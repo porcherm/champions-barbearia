@@ -1,56 +1,54 @@
 import Link from "next/link";
-import {
-  Bath,
-  Scissors,
-  Ruler,
-  CalendarDays,
-  ShoppingBag,
-  Package,
-  Truck,
-  Cat,
-  CarFront,
-  Stethoscope,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Baby, Scissors } from "lucide-react";
 import { business } from "../config/business";
 import type { Offer } from "../data/offers";
 import { ContactButton } from "./Contact";
+import { Card } from "./ui/Card";
 
-const icons: Record<string, LucideIcon> = {
-  Bath,
-  Scissors,
-  Ruler,
-  CalendarDays,
-  ShoppingBag,
-  Package,
-  Truck,
-  Cat,
-  CarFront,
-  Stethoscope,
-};
+function Razor() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12.5 11.5 20.5 3.5 22 9 15.5 14.5Z" />
+      <path d="M14 13 5.5 21.5a1.8 1.8 0 0 1-3-3L11 10" />
+      <circle cx="13" cy="12" r="0.6" />
+    </svg>
+  );
+}
 
-export function OfferIcon({ name }: { name: string }) {
-  const Icon = icons[name] ?? CalendarDays;
+export function OfferIcon({ name }: { name: Offer["icon"] }) {
+  if (name === "navalha") return <Razor />;
+  const Icon = name === "crianca" ? Baby : Scissors;
   return <Icon aria-hidden="true" size={28} strokeWidth={1.65} />;
 }
 
 export function OfferCard({ offer }: { offer: Offer }) {
   return (
-    <article className="offer-card">
-      <span className="offer-icon">
+    <Card as="article">
+      <span className="card-icon">
         <OfferIcon name={offer.icon} />
       </span>
-      <span className="tag">{offer.category}</span>
       <h3>{offer.name}</h3>
       <p>{offer.description}</p>
-      <div className="offer-actions">
+      <div className="card-actions">
+        <ContactButton subject={offer.name.toLowerCase()}>
+          Consultar
+          <span className="sr-only"> {offer.name.toLowerCase()}</span>
+        </ContactButton>
         <Link className="text-link" href={`/${business.route}/${offer.slug}`}>
           Ver detalhes
+          <span className="sr-only"> de {offer.name.toLowerCase()}</span>
         </Link>
-        <ContactButton className="btn btn-secondary" subject={offer.name}>
-          Consultar
-        </ContactButton>
       </div>
-    </article>
+    </Card>
   );
 }

@@ -1,31 +1,18 @@
 import { business } from "../../config/business";
 import { seo } from "../../lib/seo";
-import { FAQ, Channels, Location } from "../../components/Common";
-import Request from "../../components/Request";
+import { ContactSection, FAQ } from "../../components/Common";
 
 export const metadata = seo(
   "/contato",
   "Contato",
-  "Localização e canais comerciais de " + business.name,
+  `Telefone, endereço e formulário de contato da ${business.name}, em ${business.city}/${business.state}.`,
 );
 
 export default function Contact() {
   return (
     <>
-      <section className="section wrap">
-        <p className="eyebrow">Contato</p>
-        <h1>Fale com {business.brand}</h1>
-        <p className="lead">
-          Consulte horários, disponibilidade e valores antes de visitar.
-        </p>
-        <div className="contact-content">
-          <Request />
-          <div className="contact-card">
-            <Channels />
-            <Location />
-          </div>
-        </div>
-      </section>
+      <h1 className="sr-only">Contato da {business.name}</h1>
+      <ContactSection />
       <FAQ />
     </>
   );

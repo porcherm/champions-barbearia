@@ -3,19 +3,20 @@ export type Offer = {
   name: string;
   category: string;
   description: string;
-  icon: string;
+  icon: "tesoura" | "crianca" | "navalha";
   price: number | null;
   requiresConfirmation: boolean;
 };
 
-/** Referências comerciais para consulta, não um estoque/agenda em tempo real. */
+/** Referências comerciais para consulta, não uma agenda em tempo real. */
 export const offers: Offer[] = [
   {
     slug: "corte-masculino",
     name: "Corte masculino",
     category: "Cabelo",
-    description: "Consulte estilos e horários de corte.",
-    icon: "Scissors",
+    description:
+      "Leve a foto do corte que você quer e combine comprimento e acabamento direto com o barbeiro.",
+    icon: "tesoura",
     price: null,
     requiresConfirmation: true,
   },
@@ -23,8 +24,9 @@ export const offers: Offer[] = [
     slug: "corte-infantil",
     name: "Corte infantil",
     category: "Cabelo",
-    description: "Confirme a disponibilidade para crianças.",
-    icon: "Scissors",
+    description:
+      "Cabelo da criança em dia, com hora combinada antes para você se organizar.",
+    icon: "crianca",
     price: null,
     requiresConfirmation: true,
   },
@@ -32,8 +34,9 @@ export const offers: Offer[] = [
     slug: "barba",
     name: "Barba",
     category: "Barba",
-    description: "Consulte as opções de acabamento e o atendimento de barba.",
-    icon: "Scissors",
+    description:
+      "Contorno e volume do jeito que você usa. Pergunte se dá para fazer junto com o corte.",
+    icon: "navalha",
     price: null,
     requiresConfirmation: true,
   },

@@ -72,6 +72,27 @@ Verificação local do build (prefixo do GitHub Pages): lint, typecheck, build e
 
 Auditoria em 390 px: nenhum alvo interativo visível abaixo de 44 px e nenhum texto abaixo de 12 px. Verificação local do build (prefixo do GitHub Pages): lint, typecheck, build e npm test aprovados. Lighthouse local (Desempenho / Acessibilidade / Boas práticas / SEO): mobile 85 / 100 / 96 / 63; desktop 100 / 100 / 96 / 63. Esta versão ainda não foi testada no site publicado.
 
+## Página inicial 2.0.0 — 24/12/2026
+
+Verificação local, no Windows. Esta versão ainda não foi publicada nem testada no site publicado.
+
+- Lint, typecheck, build (padrão, exportação da demonstração e modo oficial) e npm run test:data (6 testes): aprovados.
+- npm test: aprovado com npm start e com a exportação estática. Cobre 8 páginas, 13 links internos, 320, 360, 768, 1024 e 1440 px sem rolagem horizontal, CTA na primeira tela, menu, FAQ, filtros, contato, formulário simulado, galeria, mapa e nenhum erro no console.
+- npm run test:oficial: aprovado com domínio, Web3Forms e Google Analytics fictícios. Cobre SEO, dados estruturados, consentimento, eventos e formulário com erro e sucesso.
+- Na exportação feita no Windows, os arquivos __next.* foram renomeados na cópia de teste para os nomes gerados em Linux (veja docs/DEVELOPMENT.md).
+
+Lighthouse 13 local, uma execução por perfil:
+
+| Página inicial | Desempenho | Acessibilidade | Boas práticas | SEO |
+| --- | --- | --- | --- | --- |
+| Modo oficial, mobile | 99 | 100 | 100 | 100 |
+| Modo oficial, desktop | 100 | 100 | 100 | 100 |
+| Demonstração, mobile | 100 | 100 | 100 | 63 |
+
+O SEO da demonstração cai só pelo bloqueio de indexação, que é intencional. Serviços, detalhe de serviço, sobre, contato e privacidade tiveram 100 em acessibilidade e boas práticas.
+
+Não testado: entrega real pelo Web3Forms, coleta real no Google Analytics, leitor de tela, Safari, Firefox e aparelhos físicos.
+
 ## Limitações
 
 - Auditoria WCAG manual, testes de teclado e leitor de tela e revisão visual de screenshots não foram executados. As notas do Lighthouse acima são automáticas e variam entre execuções.

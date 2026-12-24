@@ -1,0 +1,45 @@
+/* Tokens da Champions: conceito arena, em marinho, creme e dourado.
+   O dourado é a cor de destaque: CTAs, foco sobre fundo escuro e detalhes sem texto.
+   Nunca usar dourado como texto sobre creme (contraste 1,6:1). */
+:root {
+  --marinho: #0b2239;
+  --marinho-fundo: #07172a;
+  --creme: #f4f1e8;
+  --creme-escuro: #e7e3d6;
+  --branco: #ffffff;
+  --dourado: #f2b632;
+  --dourado-claro: #ffc94f;
+  --cinza: #475a6e;
+  --cinza-claro: #c6d2df;
+  --erro: #a3211b;
+
+  /* Papéis: mudam dentro de .on-dark */
+  --fundo: var(--creme);
+  --texto: var(--marinho);
+  --texto-suave: var(--cinza);
+  --foco: var(--marinho);
+  --linha: rgb(11 34 57 / 0.2);
+
+  --fonte: var(--archivo), Arial, sans-serif;
+
+  --esp-1: 0.5rem;
+  --esp-2: 0.75rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2rem;
+  --esp-6: 3rem;
+  --esp-secao: clamp(3.5rem, 7vw, 6rem);
+
+  --canto: 22px;
+  --mola: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.on-dark {
+  --fundo: var(--marinho);
+  --texto: var(--branco);
+  --texto-suave: var(--cinza-claro);
+  --foco: var(--dourado);
+  --linha: rgb(255 255 255 / 0.22);
+  background: var(--fundo);
+  color: var(--texto);
+}

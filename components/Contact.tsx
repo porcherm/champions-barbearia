@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import { business, demo } from "../config/business";
+import { track } from "../lib/analytics";
 import { contactUrl } from "../lib/contact";
 
 type ExternalProps = {
@@ -11,6 +12,11 @@ type ExternalProps = {
   className?: string;
   label?: string;
 };
+
+function trackContact(href: string) {
+  if (href.startsWith("tel:")) track("clique_telefone");
+  else if (href.startsWith("https://wa.me/")) track("clique_whatsapp");
+}
 
 export function External({ href, children, className, label }: ExternalProps) {
   if (demo) {
@@ -23,7 +29,7 @@ export function External({ href, children, className, label }: ExternalProps) {
         onClick={() => {
           if (
             window.confirm(
-              "Esta é uma proposta demonstrativa não oficial. Deseja abrir o canal externo real? Nenhum pedido ou mensagem será enviado automaticamente.",
+              "Este site é uma demonstração não oficial. Quer abrir o canal real da barbearia? Nada será enviado automaticamente.",
             )
           ) {
             if (href.startsWith("tel:")) window.location.href = href;
@@ -42,6 +48,7 @@ export function External({ href, children, className, label }: ExternalProps) {
       href={href}
       target={href.startsWith("tel:") ? undefined : "_blank"}
       rel="noopener noreferrer"
+      onClick={() => trackContact(href)}
     >
       {children}
     </a>
@@ -61,15 +68,15 @@ export function ContactButton({
 }) {
   const Icon = business.whatsapp ? MessageCircle : Phone;
   const label = business.whatsapp
-    ? "Consultar pelo WhatsApp"
-    : "Ligar para consultar";
+    ? "Chamar no WhatsApp"
+    : "Ligar para a barbearia";
   return (
     <External
-      href={contactUrl(subject)}
+      href={contactUrl(business, subject)}
       className={className}
       label={iconOnly ? label : undefined}
     >
-      <Icon size={20} aria-hidden="true" />
+      <Icon size={iconOnly ? 24 : 20} aria-hidden="true" />
       {!iconOnly && (children ?? label)}
     </External>
   );

@@ -23,7 +23,12 @@ export function seo(
       locale: "pt_BR",
       type: "website",
       siteName: business.name,
-      ...(domain && !demo ? { url: path, images: ["/images/hero.webp"] } : {}),
+      ...(domain && !demo
+        ? {
+            url: path,
+            images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
+          }
+        : {}),
     },
   };
 }

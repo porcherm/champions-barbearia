@@ -1,7 +1,8 @@
-import { business } from "../config/business";
+type Channel = { whatsapp: boolean; number: string; name: string };
 
-export function contactUrl(subject = "atendimento"): string {
-  if (!business.whatsapp) return "tel:+" + business.number;
-  const message = `Olá! Gostaria de consultar ${subject} na ${business.name}. Poderiam confirmar disponibilidade e valores?`;
-  return `https://wa.me/${business.number}?text=${encodeURIComponent(message)}`;
+/** Link do canal principal. A mensagem do WhatsApp já vai preenchida. */
+export function contactUrl(channel: Channel, subject = "um horário"): string {
+  if (!channel.whatsapp) return "tel:+" + channel.number;
+  const message = `Olá! Vim pelo site da ${channel.name} e gostaria de consultar ${subject}. Qual é o valor e quais horários estão livres?`;
+  return `https://wa.me/${channel.number}?text=${encodeURIComponent(message)}`;
 }

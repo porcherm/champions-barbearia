@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 — 24/12/2026
+
+- Página inicial refeita na ordem: hero, serviços, diferenciais, como funciona, galeria, depoimentos, perguntas e contato. Saem os blocos repetidos de etapas.
+- Título do hero passa a dizer o serviço e a cidade; o slogan vira apoio.
+- Menu por seções, cabeçalho fixo também no celular e CTA dourado em todas as larguras a partir de 360 px.
+- Novos: formulário com validação, antispam e estados; galeria com ampliação; mapa sob demanda; política de privacidade.
+- Novos, só na versão oficial: envio por Web3Forms, Google Analytics com consentimento e imagem de compartilhamento.
+- Dados estruturados (Schema.org) na página inicial, sem telefone até a confirmação.
+- Hero em AVIF e WebP, em dois tamanhos.
+- Estilos separados em tokens, base, componentes e seções, sem regras de outros projetos.
+- Testes de navegador em paralelo e nova suíte do modo oficial (npm run test:oficial).
+
 ## 1.2.2 — 22/12/2026
 
 - Alvos de toque com no mínimo 44 px (links de texto, menu mobile, links e botões do rodapé, perguntas do FAQ).

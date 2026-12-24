@@ -5,6 +5,11 @@
 - [ ] Confirmar a lista atual de serviços e disponibilidade.
 - [ ] Confirmar propriedade/ausência de domínio, identidade visual, preços, horário e autorização para divulgação.
 - [ ] Obter fotos e logotipo autorizados.
+- [ ] Confirmar WhatsApp, Instagram, formas de pagamento e diferenciais.
+- [ ] Reunir depoimentos reais com autorização dos clientes.
+- [ ] Definir o e-mail que recebe o formulário, criar a chave do Web3Forms e testar uma entrega real.
+- [ ] Definir o ID do Google Analytics, se houver medição.
+- [ ] Revisar a política de privacidade com o responsável: contato, prazo de guarda e texto.
 - [ ] Autorizar publicação, revisar dados e verificar canais comerciais.
 
 ## Antes da publicação

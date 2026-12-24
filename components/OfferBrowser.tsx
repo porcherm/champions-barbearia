@@ -70,14 +70,14 @@ export default function OfferBrowser() {
       </p>
       {filtered.length === 0 ? (
         <div className="empty">
-          <h2>Nenhuma opção encontrada</h2>
+          <h3>Nenhuma opção encontrada</h3>
           <p>Experimente outro termo ou limpe os filtros.</p>
           <button className="btn" onClick={reset}>
             Mostrar todas
           </button>
         </div>
       ) : (
-        <div className="offer-grid">
+        <div className="card-grid">
           {filtered.map((offer) => (
             <OfferCard key={offer.slug} offer={offer} />
           ))}

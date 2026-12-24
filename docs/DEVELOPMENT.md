@@ -13,7 +13,18 @@ Este repositório é independente: instale as próprias dependências e execute 
 | npm run build | Compilação |
 | npm run test:data | Testes de invariantes dos dados comerciais (sem navegador) |
 | npm test | Testes Playwright (servidor ativo) |
+| npm run test:oficial | Testes do modo oficial, com serviços externos simulados |
 | npm run format | Formatação consistente dos módulos |
+
+## Testar o modo oficial (PowerShell)
+
+    $env:NEXT_PUBLIC_DEMO="false"; $env:NEXT_PUBLIC_SITE_URL="https://champions.example"
+    $env:NEXT_PUBLIC_WEB3FORMS_KEY="chave-de-teste"; $env:NEXT_PUBLIC_GA_ID="G-TESTE123"
+    npm run build; npm start
+
+Em outro terminal, rode npm run test:oficial. Os serviços externos são simulados no navegador e nada é enviado. Depois, feche os terminais para descartar as variáveis.
+
+No Windows, a exportação estática (GITHUB_PAGES=true) grava os arquivos __next.* em subpastas e gera avisos 404 de pré-carregamento quando servida localmente. O build do GitHub Pages roda em Linux e não tem esse efeito. Para testar no Windows, prefira npm run build e npm start.
 
 ## Boas práticas
 
@@ -29,4 +40,4 @@ Este repositório é independente: instale as próprias dependências e execute 
 
 ## Atualização de identidade
 
-Ajuste os tokens CSS em app/globals.css e a composição específica em app/page.tsx. Troque public/images/hero.webp por imagem aprovada, revise o alt em config/business.ts e substitua o ícone provisório. As fontes locais mantêm os arquivos de licença disponíveis.
+Ajuste os tokens em app/styles/tokens.css. Para trocar a foto principal, gere hero-384 e hero-512 em AVIF e WebP em public/images, refaça og.jpg (1200 x 630), revise o texto alternativo em config/business.ts e substitua app/icon.svg. As fontes locais mantêm os arquivos de licença disponíveis.

@@ -5,7 +5,7 @@
 Barbearia em Cachoeirinha com atendimento de corte masculino e infantil mencionado nas fontes comerciais. A proposta complementa a plataforma de agendamento, sem substituí-la.
 
 Localidade: Vila Imbuí, Cachoeirinha/RS.
-Contato de referência: (51) 2312-8202 (a confirmar).
+Contato de referência: (51) 2312-8202 (a confirmar; outra fonte traz final 6449).
 Endereço apresentado: Av. General Flores da Cunha, 1455, loja 02.
 
 ## Regras da demonstração
@@ -17,13 +17,12 @@ Endereço apresentado: Av. General Flores da Cunha, 1455, loja 02.
 5. Não apresentar WhatsApp como confirmado quando somente telefone foi localizado.
 6. Não montar rota exata em caso de endereço divergente.
 7. O ambiente demonstrativo usa noindex/nofollow, robots com bloqueio e sitemap vazio.
-8. Fotografias e marca tipográfica são provisórias; substituir após aprovação.
+8. Diferenciais, depoimentos e fotos que faltam aparecem como placeholder identificado, só na demonstração.
+9. Fotografias e marca tipográfica são provisórias; substituir após aprovação.
 
-## Opções propostas
+## Serviços propostos
 
-- **Corte masculino** (Cabelo): Consulte estilos e horários de corte.
-- **Corte infantil** (Cabelo): Confirme a disponibilidade para crianças.
-- **Barba** (Barba): Consulte as opções de acabamento e o atendimento de barba.
+Corte masculino, corte infantil e barba. Os textos ficam em data/offers.ts.
 
 ## Auditoria comercial — 21/12/2026
 

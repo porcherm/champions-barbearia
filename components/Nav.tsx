@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
-import { links } from "../config/business";
+import { sections } from "../config/navigation";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const currentPath = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
   return (
     <div
@@ -17,7 +15,7 @@ export default function Nav() {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && open) {
           setOpen(false);
           toggle.current?.focus();
         }
@@ -32,20 +30,15 @@ export default function Nav() {
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         onClick={() => setOpen(!open)}
       >
-        {open ? <X /> : <Menu />}
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       <nav
         id="nav"
         aria-label="Navegação principal"
         className={open ? "open" : ""}
       >
-        {links.map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={currentPath === href ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
+        {sections.map(([href, label]) => (
+          <Link key={href} href={href} onClick={() => setOpen(false)}>
             {label}
           </Link>
         ))}
